@@ -21,7 +21,7 @@ app.use(cookieParser());
 
 // routes
 app.use('/', indexRouter);
-app.use('/api/users', usersRouter);
+app.use('/users', usersRouter);
 
 // catch 404
 app.use(function(req, res, next) {
