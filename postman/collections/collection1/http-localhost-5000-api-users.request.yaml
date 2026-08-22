@@ -1,0 +1,19 @@
+$kind: http-request
+name: http://localhost:5000/api/users
+description: ""
+url: http://localhost:5000/api/users
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \      \"name\": \"Test User\",\r
+
+    \      \"email\": \"test@example.com\",\r
+
+    \      \"password\": \"123456\",\r
+
+    \      \"role\": \"user\"\r
+
+    \  }"
+order: 1786796723762
