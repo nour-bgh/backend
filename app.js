@@ -3,6 +3,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var listingRouter = require('./routes/listing.routes');
 
 const http = require('http');
 require('dotenv').config();
@@ -22,6 +23,7 @@ app.use(cookieParser());
 // routes
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/listings', listingRouter); 
 
 // catch 404
 app.use(function(req, res, next) {
