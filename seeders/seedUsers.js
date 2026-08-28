@@ -1,6 +1,6 @@
 require('dotenv').config();
 const { connectToMongoDB } = require('../config/mongo.connection'); // adapte le chemin/nom de fichier
-const User = require('../models/User');
+const User = require('../models/user.model');
 
 const mockUsers = [
     // --- Users ---
