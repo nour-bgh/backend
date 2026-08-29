@@ -3,7 +3,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
-var listingRouter = require('./routes/listing.routes');
+
 
 const http = require('http');
 require('dotenv').config();
@@ -11,6 +11,11 @@ const { connectToMongoDB } = require('./config/mongo.connection');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+var listingRouter = require('./routes/listing.routes');
+var reservationRouter = require('./routes/reservation.routes');
+var favoriteRouter = require('./routes/favorite.routes');
+var notificationRouter = require('./routes/notification.routes');
+var joinRequestRouter = require('./routes/joinRequest.routes');
 
 var app = express();
 
@@ -20,10 +25,15 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 
+
 // routes
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
-app.use('/listings', listingRouter); 
+app.use('/listings', listingRouter);
+app.use('/reservations', reservationRouter); 
+app.use('/favorites', favoriteRouter);
+app.use('/notifications', notificationRouter);
+app.use('/join-requests', joinRequestRouter);
 
 // catch 404
 app.use(function(req, res, next) {
