@@ -16,6 +16,7 @@ var reservationRouter = require('./routes/reservation.routes');
 var favoriteRouter = require('./routes/favorite.routes');
 var notificationRouter = require('./routes/notification.routes');
 var joinRequestRouter = require('./routes/joinRequest.routes');
+var messageRouter = require('./routes/message.routes');
 
 var app = express();
 
@@ -34,6 +35,7 @@ app.use('/reservations', reservationRouter);
 app.use('/favorites', favoriteRouter);
 app.use('/notifications', notificationRouter);
 app.use('/join-requests', joinRequestRouter);
+app.use('/messages', messageRouter);
 
 // catch 404
 app.use(function(req, res, next) {
