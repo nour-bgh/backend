@@ -58,3 +58,17 @@ module.exports.deleteUser = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 }
+module.exports.loginUser = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+        const user = await User.findOne({ email: email.toLowerCase() });
+
+        if (!user || user.password !== password) {
+            return res.status(401).json({ message: 'Identifiants invalides' });
+        }
+
+        res.status(200).json({ message: 'Connexion réussie', data: { ...user._doc, password: undefined } });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+}

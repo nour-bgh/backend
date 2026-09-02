@@ -1,48 +1,57 @@
 require('dotenv').config();
-const { connectToMongoDB } = require('../config/mongo.connection'); // adapte le chemin/nom de fichier
+const { connectToMongoDB } = require('../config/mongo.connection');
 const User = require('../models/user.model');
 
 const mockUsers = [
-    // --- Users ---
+    // --- Students ---
     {
-        name: 'Ahmed Ben Salah',
+        firstName: 'Ahmed',
+        lastName: 'Ben Salah',
         email: 'ahmed.bensalah@gmail.com',
         password: '123456',
         age: 22,
-        role: 'user',
-        phone: 98123456,
+        role: 'student',
+        university: 'ISET Nabeul',
+        phone: '98123456',
         address: 'Rue de Marseille, Tunis'
     },
     {
-        name: 'Yosra Trabelsi',
+        firstName: 'Yosra',
+        lastName: 'Trabelsi',
         email: 'yosra.trabelsi@gmail.com',
         password: '123456',
         age: 21,
-        role: 'user',
-        phone: 55234567,
+        role: 'student',
+        university: 'Faculté de Médecine de Sfax',
+        phone: '55234567',
         address: 'Avenue Habib Bourguiba, Sfax'
     },
     {
-        name: 'Mohamed Ali Gharbi',
+        firstName: 'Mohamed Ali',
+        lastName: 'Gharbi',
         email: 'mohamedali.gharbi@gmail.com',
         password: '123456',
         age: 23,
-        role: 'user',
-        phone: 22345678,
-        address: 'Cité Ennasr, Ariana'
+        role: 'owner',
+        phone: '22345678',
+        address: 'Cité Ennasr, Ariana',
+        company: 'Gharbi Immobilier'
     },
     {
-        name: 'Nour Chaabane',
+        firstName: 'Nour',
+        lastName: 'Chaabane',
         email: 'nour.chaabane@gmail.com',
         password: '123456',
         age: 20,
-        role: 'user',
-        phone: 29456789,
+        role: 'student',
+        university: 'ENIT',
+        phone: '29456789',
         address: 'El Menzah, Tunis'
     },
     // --- Admins ---
     {
-        name: 'Sami Khedher',
+        firstName: 'Sami',
+        lastName: 'Khedher',
         email: 'sami.khedher@dariuni.tn',
         password: '123456',
         age: 35,
@@ -51,7 +60,8 @@ const mockUsers = [
         specialization: 'Gestion des logements étudiants'
     },
     {
-        name: 'Ines Mabrouk',
+        firstName: 'Ines',
+        lastName: 'Mabrouk',
         email: 'ines.mabrouk@dariuni.tn',
         password: '123456',
         age: 40,

@@ -8,6 +8,7 @@ var logger = require('morgan');
 const http = require('http');
 require('dotenv').config();
 const { connectToMongoDB } = require('./config/mongo.connection');
+const cors = require('cors');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -19,6 +20,13 @@ var joinRequestRouter = require('./routes/joinRequest.routes');
 var messageRouter = require('./routes/message.routes');
 
 var app = express();
+
+app.use(cors());
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
 
 // middlewares
 app.use(logger('dev'));
